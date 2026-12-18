@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!--
+  Bogen.AI YouTube Shorts frame, 1080x1920 (v1, Dec 2026). Brand: bogen-ai-brand skill v3.
+  Query string:
+    ?hook=Your%20first%20line   hook text in the top band (wrap a number in [brackets] for AI Cyan)
+    &preview=1                   fill the video window with the sample photo (for review only)
+  No hook = the blank frame. The video window (y 600-1500) stays transparent.
+-->
+<style>
+  @font-face { font-family: "Montserrat"; src: url("assets/Montserrat-Variable.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Montserrat700"; src: url("assets/montserrat-700.ttf") format("truetype"); }
+  html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; background: transparent; overflow: hidden; }
+  .top {
+    position: absolute; left: 0; top: 0; width: 1080px; height: 600px;
+    background: linear-gradient(180deg, #0F2A3F 0%, #0F2A3F 55%, #1A3A52 100%);
+  }
+  .bottom { position: absolute; left: 0; top: 1500px; width: 1080px; height: 420px; background: #0F2A3F; }
+  .rule { position: absolute; left: 0; width: 1080px; height: 4px; background: #00D4FF; }
+  .lockup {
+    position: absolute; top: 150px; left: 0; width: 1080px;
+    display: flex; align-items: center; justify-content: center; gap: 26px;
+  }
+  .lockup img { height: 104px; width: auto; display: block; }
+  .writing { display: flex; flex-direction: column; align-items: flex-start; }
+  .word { font-family: "Montserrat", "Montserrat700", sans-serif; font-weight: 700; font-size: 66px;
+          letter-spacing: -0.01em; color: #FFFFFF; line-height: 1; }
+  .word .ai { color: #00D4FF; }
+  .line { height: 6px; background: #FF6B4A; margin-top: 12px; }
+  .hook {
+    position: absolute; left: 70px; top: 300px; width: 940px; height: 270px;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-family: "Montserrat", "Montserrat700", sans-serif; font-weight: 800; font-size: 72px;
+    line-height: 1.08; text-transform: uppercase; color: #FFFFFF; letter-spacing: 0.01em;
+  }
+  .hook .num { color: #00D4FF; }
+  .window { position: absolute; left: 0; top: 600px; width: 1080px; height: 900px; }
+  .window.preview { background: url("../../../headshots/Edmund%20Photo%202.jpeg") center 22% / cover no-repeat; }
+</style>
+</head>
+<body>
+  <div class="window" id="window"></div>
+  <div class="top">
+    <div class="lockup">
+      <img src="assets/eb-mark-white-256.png" alt="EB">
+      <div class="writing">
+        <div class="word" id="word">Bogen<span class="ai">.AI</span></div>
+        <div class="line" id="line"></div>
+      </div>
+    </div>
+    <div class="hook"><div id="hook"></div></div>
+  </div>
+  <div class="rule" style="top:598px"></div>
+  <div class="rule" style="top:1498px"></div>
+  <div class="bottom"></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+  const hook = q.get("hook");
+  if (hook) document.getElementById("hook").innerHTML = esc(hook).replace(/\[([^\]]+)\]/g, '<span class="num">$1</span>');
+  if (q.get("preview")) document.getElementById("window").classList.add("preview");
+  // Coral line = 25% of the wordmark width.
+  const w = document.getElementById("word").getBoundingClientRect().width;
+  document.getElementById("line").style.width = Math.round(w * 0.25) + "px";
+  // Shrink a long hook until it fits the band.
+  const h = document.getElementById("hook"); const box = h.parentElement; let fs = 72;
+  while (h.offsetHeight > 270 && fs > 44) { fs -= 2; box.style.fontSize = fs + "px"; }
+</script>
+</body>
+</html>
